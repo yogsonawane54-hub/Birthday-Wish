@@ -131,6 +131,14 @@ html,body{
   background:#000;
 }
 
+.post-video-msg{
+  margin-top:50px;
+  font-size: clamp(1.125rem, 0.98rem + 0.65vw, 1.5rem);
+  color:#fff;
+  font-weight:520;
+  text-shadow:0 0 10px rgba(255,93,162,.6);
+}
+
 .back-link{
   display:inline-block;
   margin-top:34px;
