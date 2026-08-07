@@ -28,23 +28,42 @@ function launchBalloons(){
   }
 }
 
-launchConfetti();
-launchBalloons();
-setInterval(()=>{ if(Math.random()<0.4) launchConfetti(); }, 3000);
+// ----- 10 second countdown before revealing the wish -----
+let secondsLeft = 10;
+const countdownEl = document.getElementById('countdown');
+const countdownNumberEl = document.getElementById('countdownNumber');
+const mainContentEl = document.getElementById('mainContent');
 
-// ----- Background music (from pics/music.mp3), tries to autoplay -----
+const countdownTimer = setInterval(() => {
+  secondsLeft--;
+  if(secondsLeft > 0){
+    countdownNumberEl.textContent = secondsLeft;
+    countdownNumberEl.style.animation = 'none';
+    void countdownNumberEl.offsetWidth; // restart the tick animation
+    countdownNumberEl.style.animation = '';
+  } else {
+    clearInterval(countdownTimer);
+    countdownEl.style.display = 'none';
+    mainContentEl.classList.add('reveal');
+
+    // Kick off the celebration once the wish is revealed
+    launchConfetti();
+    launchBalloons();
+    setInterval(()=>{ if(Math.random()<0.4) launchConfetti(); }, 3000);
+    bgMusic.play().catch(() => {
+      const startOnInteraction = () => {
+        bgMusic.play().catch(()=>{});
+        document.removeEventListener('click', startOnInteraction);
+        document.removeEventListener('touchstart', startOnInteraction);
+      };
+      document.addEventListener('click', startOnInteraction);
+      document.addEventListener('touchstart', startOnInteraction);
+    });
+  }
+}, 1000);
+
+// ----- Background music (from pics/music.mp3) -----
 const bgMusic = document.getElementById('bgMusic');
-
-bgMusic.play().catch(() => {
-  // Browser blocked autoplay — start on the very first tap/click anywhere
-  const startOnInteraction = () => {
-    bgMusic.play().catch(()=>{});
-    document.removeEventListener('click', startOnInteraction);
-    document.removeEventListener('touchstart', startOnInteraction);
-  };
-  document.addEventListener('click', startOnInteraction);
-  document.addEventListener('touchstart', startOnInteraction);
-});
 
 // ----- Photo gallery -----
 // List every photo filename here (must be inside a "pics" folder next to index.html)
