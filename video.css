@@ -112,7 +112,7 @@ html,body{
 
 .video-frame{
   margin:32px auto 0;
-  max-width:750px;
+  max-width:380px;
   border-radius:20px;
   padding:8px;
   background:linear-gradient(135deg,var(--pink),var(--purple),var(--sky));
